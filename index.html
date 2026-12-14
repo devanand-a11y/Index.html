@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Privacy Policy · Drop Focus: Study App Blocker</title>
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0b0f1a;
+      color: #e3e9f5;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.7;
+      padding: 1.5rem 1.2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- TYPOGRAPHY ---------- */
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.35rem;
+      color: #ffffff;
+      border-left: 6px solid #4f9eff;
+      padding-left: 1.2rem;
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-top: 2.8rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #2a3349;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-top: 2rem;
+      margin-bottom: 0.8rem;
+      color: #cbd8f0;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+      color: #cdd9f0;
+    }
+
+    ul, ol {
+      margin: 1rem 0 1.5rem 1.8rem;
+      color: #cdd9f0;
+    }
+
+    li {
+      margin-bottom: 0.75rem;
+      font-size: 1.05rem;
+    }
+
+    strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    a {
+      color: #80b8ff;
+      text-decoration: none;
+      border-bottom: 1px dotted #4f7bbf;
+      transition: color 0.15s;
+    }
+
+    a:hover {
+      color: #b3d4ff;
+      border-bottom-color: #b3d4ff;
+    }
+
+    /* ---------- TOC ---------- */
+    .toc {
+      background: #131b2b;
+      border-radius: 24px;
+      padding: 1.8rem 2rem;
+      margin: 2.2rem 0 2.5rem;
+      border: 1px solid #26304a;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .toc h3 {
+      margin-top: 0;
+      margin-bottom: 1.2rem;
+      font-size: 1.4rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toc h3::before {
+      content: "📋";
+      font-size: 1.6rem;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.4rem 1.2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-grid li {
+      margin-bottom: 0.2rem;
+      font-size: 1rem;
+      border-bottom: none;
+      line-height: 1.5;
+      counter-increment: toc-counter;
+    }
+
+    .toc-grid li::before {
+      content: counter(toc-counter) ". ";
+      color: #7f9fd0;
+      font-weight: 500;
+    }
+
+    .toc-grid {
+      counter-reset: toc-counter;
+    }
+
+    /* ---------- CALLOUT BOXES ---------- */
+    .callout {
+      background: #0f1a2a;
+      border-left: 5px solid #4f9eff;
+      border-radius: 12px;
+      padding: 1.4rem 1.8rem;
+      margin: 1.8rem 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      font-size: 1.02rem;
+    }
+
+    .callout-strong {
+      background: #1a2338;
+      border-left: 5px solid #f0b34b;
+      border-radius: 12px;
+      padding: 1.4rem 1.8rem;
+      margin: 1.8rem 0;
+    }
+
+    .callout-icon {
+      font-size: 1.5rem;
+      margin-right: 0.6rem;
+      vertical-align: middle;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #1e3a5f;
+      color: #b8d6ff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      text-transform: uppercase;
+      margin-right: 0.5rem;
+    }
+
+    /* ---------- PERMISSION TABLE ---------- */
+    .perm-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.8rem 0;
+      background: #131b2b;
+      border-radius: 16px;
+      overflow: hidden;
+      font-size: 0.98rem;
+    }
+
+    .perm-table th {
+      background: #1e2a42;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 1rem 1.2rem;
+      text-align: left;
+      border-bottom: 2px solid #2d3e60;
+    }
+
+    .perm-table td {
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid #1f2c44;
+      vertical-align: top;
+    }
+
+    .perm-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .perm-table code {
+      background: #0b0f1a;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.9rem;
+      color: #9fcbff;
+    }
+
+    /* ---------- MISC ---------- */
+    .effective-date {
+      background: #1a2338;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      display: inline-block;
+      font-size: 0.95rem;
+      color: #a7b8d9;
+      margin: 0.8rem 0 1.8rem 0;
+      border: 1px solid #2d3e60;
+    }
+
+    .signature {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #26304a;
+      font-style: italic;
+      color: #a7b8d9;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #26304a;
+      margin: 2rem 0;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 700px) {
+      body {
+        padding: 1rem 0.9rem;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+        padding-left: 0.9rem;
+        border-left-width: 5px;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+        margin-top: 2rem;
+      }
+
+      .toc {
+        padding: 1.2rem 1rem;
+      }
+
+      .toc-grid {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+
+      .perm-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .perm-table th,
+      .perm-table td {
+        padding: 0.8rem 0.9rem;
+      }
+
+      .callout {
+        padding: 1rem 1.2rem;
+      }
+    }
+
+    /* ---------- ACCESSIBILITY ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    /* ---------- PRINT ---------- */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        max-width: 100%;
+      }
+
+      h1, h2, h3, p, li {
+        color: #000000;
+      }
+
+      .toc, .callout, .callout-strong, .perm-table {
+        background: #f5f5f5;
+        border: 1px solid #cccccc;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Privacy Policy</h1>
+  <div class="effective-date">
+    <strong>Effective / Last Updated:</strong> December 14, 2026
+  </div>
+
+  <p>
+    <strong>Drop Focus: Study App Blocker</strong> · Package: <code>com.dropfocus.studyappblocker</code><br>
+    Developed by <strong>Janardhan Yadavrao Sawrate</strong> · India<br>
+    Contact: <a href="mailto:rajsawrate033@gmail.com">rajsawrate033@gmail.com</a>
+  </p>
+
+  <!-- ========== TABLE OF CONTENTS ========== -->
+  <div class="toc">
+    <h3>Table of Contents</h3>
+    <ul class="toc-grid">
+      <li><a href="#section1">Introduction &amp; Scope</a></li>
+      <li><a href="#section2">Zero Data Collection &amp; 100% Offline Architecture</a></li>
+      <li><a href="#section3">Data Stored Locally on Your Device</a></li>
+      <li><a href="#section4">Data We Never Collect</a></li>
+      <li><a href="#section5">Permissions &amp; Sensitive API Disclosure</a></li>
+      <li><a href="#section6">Third-Party Services &amp; Future Advertising</a></li>
+      <li><a href="#section7">Data Retention &amp; Deletion Instructions</a></li>
+      <li><a href="#section8">Data Security &amp; Local Sandboxing</a></li>
+      <li><a href="#section9">Children's Privacy Policy</a></li>
+      <li><a href="#section10">International Users &amp; Data Transfers</a></li>
+      <li><a href="#section11">Changes to This Privacy Policy</a></li>
+      <li><a href="#section12">Contact Us &amp; Grievance Details</a></li>
+    </ul>
+  </div>
+
+  <!-- ========== SECTION 1 ========== -->
+  <h2 id="section1">1. Introduction &amp; Scope</h2>
+
+  <p>
+    Welcome to <strong>Drop Focus: Study App Blocker</strong> (the “App,” “we,” “our,” or “us”). The App is a
+    <strong>100% offline Android study timer, focus tracker, and distracting-app blocker</strong> designed and
+    published by <strong>Janardhan Yadavrao Sawrate</strong>, an individual developer based in India. Our
+    registered contact email is <a href="mailto:rajsawrate033@gmail.com">rajsawrate033@gmail.com</a>.
+  </p>
+
+  <p>
+    This Privacy Policy (“Policy”) describes, in exhaustive detail, how the App handles — and, more precisely,
+    <strong>does not handle</strong> — your information. It applies to the current version of Drop Focus
+    (version 1.0.0 and subsequent versions until replaced) and to all users worldwide. It covers every permission,
+    every local data store, and every technical mechanism used by the App. It is written to satisfy the
+    <strong>Google Play Developer Program Policies</strong>, including the <strong>User Data policy</strong>,
+    the <strong>Accessibility API policy</strong>, the <strong>Usage Access policy</strong>, the
+    <strong>Display Over Other Apps policy</strong>, and the <strong>Query All Packages (QUERY_ALL_PACKAGES) policy</strong>.
+  </p>
+
+  <p>
+    Drop Focus exists for a simple purpose: to help students and professionals stay focused by blocking
+    distracting applications during study sessions while tracking progress locally. Our core privacy commitment is
+    absolute and non-negotiable: <strong>your focus data stays on your device</strong>. We do not operate servers,
+    we do not require accounts, and we do not monetize personal information in any way.
+  </p>
+
+  <div class="callout">
+    <span class="callout-icon">🔒</span>
+    <strong>Privacy-first commitment:</strong> Drop Focus is engineered from the ground up as an offline-only
+    application. No user data is ever transmitted off your device — not for analytics, not for advertising, not
+    for crash reporting, and not for any other purpose.
+  </div>
+
+  <p>
+    By installing and using the App, you acknowledge that you have read and understood this Policy. If you do not
+    agree with any part of this Policy, you should uninstall the App. For questions, contact us at
+    <a href="mailto:rajsawrate033@gmail.com">rajsawrate033@gmail.com</a>.
+  </p>
+
+  <!-- ========== SECTION 2 ========== -->
+  <h2 id="section2">2. Zero Data Collection &amp; 100% Offline Architecture</h2>
+
+  <p>
+    <strong>Drop Focus operates completely offline on your device.</strong> It does not connect to any backend
+    servers, cloud databases, or remote APIs. It contains no networking code for the purpose of transmitting
+    user data. It requires no account registration, no login, no email address, and no phone number. You can use
+    every feature of the App without ever identifying yourself to us — because we have no way of knowing who you
+    are.
+  </p>
+
+  <p>
+    Specifically, we affirm the following, with respect to the current version of the App:
+  </p>
+
+  <ul>
+    <li><strong>We do not collect</strong> — and have no technical mechanism to collect — any personal data,
+      personal information, or sensitive user data from your device.</li>
+    <li><strong>We do not harvest, transmit, rent, sell, trade, or share</strong> any user information with third
+      parties, because no such information ever leaves your device.</li>
+    <li><strong>We do not operate any backend server</strong>, database, or cloud storage service for user data.
+      The App's functionality is entirely self-contained on your Android device.</li>
+    <li><strong>We do not require you to create an account</strong>, sign in with an email address, or provide any
+      identity information to use the App.</li>
+    <li><strong>We do not embed analytics SDKs</strong> (such as Firebase Analytics, Google Analytics, Mixpanel, or
+      similar) in version 1.0.0. No usage telemetry is collected.</li>
+    <li><strong>We do not embed crash-reporting SDKs</strong> (such as Firebase Crashlytics, Sentry, or Bugsnag) in
+      version 1.0.0. No crash logs are transmitted off-device.</li>
+    <li><strong>We do not embed advertising SDKs</strong> in version 1.0.0. The App displays no advertisements and
+      does not use device advertising identifiers.</li>
+    <li><strong>We do not embed social-login SDKs</strong> or third-party authentication providers.</li>
+  </ul>
+
+  <div class="callout-strong">
+    <span class="callout-icon">⚠️</span>
+    <strong>Important clarification for reviewers:</strong> The App declares several Android permissions that
+    grant access to device-level functionality (described fully in Section 5). These permissions are used
+    <strong>exclusively for on-device, user-initiated core functionality</strong> — such as blocking distracting
+    apps during a focus session you started yourself. None of these permissions are used to collect, store
+    remotely, or transmit any user data. All processing occurs strictly within the App's local sandbox.
+  </div>
+
+  <!-- ========== SECTION 3 ========== -->
+  <h2 id="section3">3. Detailed Breakdown of Data Stored Locally on Your Device</h2>
+
+  <p>
+    While Drop Focus does not <em>collect</em> data in the sense of transmitting it off-device, the App does
+    <strong>store certain information locally</strong> inside your Android device's private application storage.
+    This local storage is essential for the App to function — for example, to remember your study history, your
+    blocked-app selections, and your preferences. The following subsections describe every category of local data
+    the App stores, the storage mechanism used, and how that data is used.
+  </p>
+
+  <h3>3.1 Focus &amp; Study Session Records</h3>
+  <p>
+    When you complete, cancel, or run a focus session, the App records:
+  </p>
+  <ul>
+    <li><strong>Session durations</strong> (in seconds/minutes) — how long each focus session lasted.</li>
+    <li><strong>Timestamps</strong> — when each session started and ended.</li>
+    <li><strong>Completion status</strong> — whether a session was completed successfully or canceled early.</li>
+    <li><strong>Daily study totals</strong> — aggregated focus time per calendar day, used to display your
+      progress and streak statistics.</li>
+  </ul>
+  <p>
+    <strong>Storage mechanism:</strong> These records are stored in a private <strong>Room database</strong>
+    (SQLite) located in the App's internal storage directory (<code>/data/data/com.dropfocus.studyappblocker/databases/</code>),
+    which is inaccessible to other apps and to the user without root access. They are used solely to render your
+    in-app statistics, history charts, and streak counters.
+  </p>
+
+  <h3>3.2 Gamification &amp; Progress Data</h3>
+  <p>
+    To make focus sessions engaging, the App tracks gamification progress locally:
+  </p>
+  <ul>
+    <li><strong>Daily focus streaks</strong> — consecutive days on which you completed at least one focus session.</li>
+    <li><strong>Virtual tree growth stages</strong> — the growth state of your virtual focus tree, which advances
+      as you complete sessions.</li>
+    <li><strong>Unlocked reward cards</strong> — collectible cards or achievements earned through consistent focus.</li>
+    <li><strong>Boost statuses</strong> — temporary focus boosts or multipliers that you have activated.</li>
+  </ul>
+  <p>
+    <strong>Storage mechanism:</strong> Stored in the same private Room database and/or <strong>DataStore
+    preferences</strong> (a modern, type-safe replacement for SharedPreferences) inside the App's private storage.
+    This data never leaves your device.
+  </p>
+
+  <h3>3.3 User-Selected Blocked Apps List</h3>
+  <p>
+    During setup, you may select which distracting applications you want Drop Focus to block while a focus
+    session is active. The App stores the <strong>package names</strong> (for example,
+    <code>com.instagram.android</code>) of the apps you have selected.
+  </p>
+  <ul>
+    <li>This list is stored in the App's private DataStore preferences.</li>
+    <li>It is used exclusively to determine whether a foreground app should trigger the focus block overlay
+      during an active session.</li>
+    <li>It is never transmitted off-device, never shared, and never used for advertising or profiling.</li>
+  </ul>
+
+  <h3>3.4 Optional Local Profile Customization</h3>
+  <p>
+    The App optionally allows you to personalize your experience:
+  </p>
+  <ul>
+    <li><strong>Optional display name</strong> — a name you may type in for display on generated achievement
+      cards. This is entirely voluntary. If you do not enter a name, the App functions identically.</li>
+    <li><strong>Optional local avatar photo</strong> — you may choose an image via the Android
+      <strong>Photo Picker</strong> (see Section 5.10). The chosen image is copied into the App's private internal
+      storage and used only to render your local profile and achievement cards.</li>
+  </ul>
+  <div class="callout">
+    <span class="callout-icon">📸</span>
+    <strong>Your profile data stays on your device.</strong> The optional display name and avatar photo are stored
+    exclusively in the App's private internal storage. They are <strong>never uploaded</strong>. The only time
+    this data leaves the App is if <strong>you explicitly tap “Share”</strong> to export a generated Achievement
+    Card image; in that case, the image is handed to Android's native share sheet, and you choose which app
+    receives it. Drop Focus itself does not transmit the image anywhere.
+  </div>
+
+  <h3>3.5 App Settings &amp; Reminder Preferences</h3>
+  <p>
+    The App stores your configuration choices locally:
+  </p>
+  <ul>
+    <li><strong>Timer durations</strong> — your preferred focus session length (e.g., 25, 45, or 60 minutes).</li>
+    <li><strong>Reminder schedules</strong> — whether you have enabled the 7:00 AM and/or 6:00 PM daily study
+      reminders.</li>
+    <li><strong>Sound and vibration toggles</strong> — whether session completion plays a sound or vibrates.</li>
+    <li><strong>Onboarding and consent flags</strong> — booleans recording whether you have completed the initial
+      setup and whether you have acknowledged permission disclosures.</li>
+  </ul>
+  <p>
+    <strong>Storage mechanism:</strong> Stored in DataStore preferences within the App's private internal storage.
+    These settings are used only to configure the App's behavior on your device.
+  </p>
+
+  <!-- ========== SECTION 4 ========== -->
+  <h2 id="section4">4. Explicit List of Data We Never Collect</h2>
+
+  <p>
+    To remove any ambiguity, Drop Focus <strong>does NOT collect</strong> — and has no mechanism to collect —
+    any of the following categories of data in the current version (1.0.0):
+  </p>
+
+  <ul>
+    <li><strong>Names</strong> — unless you voluntarily enter a display name locally for the achievement card
+      (which never leaves your device). We do not collect your legal name, username, or nickname.</li>
+    <li><strong>Email addresses</strong> — we do not ask for, collect, or store any email address.</li>
+    <li><strong>Phone numbers</strong> — we do not access, collect, or store your phone number.</li>
+    <li><strong>Precise or coarse GPS location</strong> — the App does not request or use location permissions.</li>
+    <li><strong>Contacts</strong> — the App does not request or access your device contacts.</li>
+    <li><strong>Call logs</strong> — the App does not request or access your call history.</li>
+    <li><strong>SMS or MMS messages</strong> — the App does not request or access your text messages.</li>
+    <li><strong>Browsing history</strong> — the App does not request or access your web browsing history.</li>
+    <li><strong>Keystrokes</strong> — the App's Accessibility Service is explicitly configured with
+      <code>android:canRetrieveWindowContent="false"</code> and never records, logs, or transmits keystrokes or
+      input text.</li>
+    <li><strong>Passwords</strong> — the App never reads, records, or transmits passwords or credentials.</li>
+    <li><strong>Screen contents</strong> — the App does not capture screenshots, screen recordings, or read UI
+      hierarchies or text from other apps.</li>
+    <li><strong>Device advertising identifiers</strong> — the App does not access or use the Android Advertising
+      ID (AAID) or any similar identifier in version 1.0.0.</li>
+  </ul>
+
+  <div class="callout">
+    <span class="callout-icon">✅</span>
+    <strong>Bottom line:</strong> If a data category is not listed in Section 3 as being stored locally, Drop Focus
+    does not collect it, store it, or transmit it.
+  </div>
+
+  <!-- ========== SECTION 5 ========== -->
+  <h2 id="section5">5. Comprehensive Permissions &amp; Sensitive API Disclosure</h2>
+
+  <p>
+    This section provides a deep, transparent explanation of every Android permission declared in the App's
+    <code>AndroidManifest.xml</code>. For each permission, we explain <strong>why it is essential</strong>,
+    <strong>how it works technically</strong>, and the <strong>strict safeguards</strong> ensuring that no data
+    leaves your device. This disclosure is provided in accordance with Google Play's policies on sensitive
+    permissions and APIs.
+  </p>
+
+  <table class="perm-table">
+    <thead>
+      <tr>
+        <th>Permission / API</th>
+        <th>Core Purpose &amp; Technical Mechanism</th>
+        <th>Data Safeguards</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Accessibility -->
+      <tr>
+        <td><code>android.permission.BIND_ACCESSIBILITY_SERVICE</code></td>
+        <td>
+          <strong>Used exclusively during user-initiated focus sessions</strong> to detect foreground package
+          transitions via <code>TYPE_WINDOW_STATE_CHANGED</code> events. When you start a focus session and then
+          open a blocked distracting app, the Accessibility Service detects the package change so the focus block
+          overlay can be displayed.
+        </td>
+        <td>
+          <code>android:canRetrieveWindowContent="false"</code> is strictly enforced. The service <strong>never</strong>
+          reads screen text, UI hierarchies, messages, passwords, or keystrokes. It does not perform actions on
+          behalf of the user outside showing the focus lock screen. Accessibility events are never transmitted or
+          logged off-device.
+        </td>
+      </tr>
+      <!-- Usage Access -->
+      <tr>
+        <td><code>android.permission.PACKAGE_USAGE_STATS</code></td>
+        <td>
+          Used locally on-device to verify foreground app usage and provide a reliable app-blocking fallback. It
+          also helps ensure accurate study session statistics by confirming which app is in the foreground during
+          a session.
+        </td>
+        <td>
+          Usage statistics are processed strictly in local memory and local storage. They are never uploaded,
+          shared, or used for profiling or advertising.
+        </td>
+      </tr>
+      <!-- Display over other apps -->
+      <tr>
+        <td><code>android.permission.SYSTEM_ALERT_WINDOW</code></td>
+        <td>
+          Used to display the focus block overlay screen over distracting apps when a focus session is active. This
+          is the visible “lock” screen you see when you attempt to open a blocked app during a session.
+        </td>
+        <td>
+          The overlay is purely a user-interface element. No data is read from or written to other apps through
+          this permission. The overlay is shown only during an active, user-started focus session.
+        </td>
+      </tr>
+      <!-- Query all packages -->
+      <tr>
+        <td><code>android.permission.QUERY_ALL_PACKAGES</code></td>
+        <td>
+          Used solely to populate the on-device app picker list so you can view installed applications and select
+          which distracting apps to block during study sessions. This is a core, user-facing feature of the App.
+        </td>
+        <td>
+          The installed-app list is processed strictly in local memory/storage. It is <strong>never uploaded</strong>,
+          never shared, and never used for any purpose other than rendering the app picker and enforcing your
+          blocking selections.
+        </td>
+      </tr>
+      <!-- Notifications -->
+      <tr>
+        <td><code>android.permission.POST_NOTIFICATIONS</code></td>
+        <td>
+          Used to display the persistent foreground focus timer notification (so you can see your remaining focus
+          time) and user-configurable daily study reminders (default 7:00 AM / 6:00 PM).
+        </td>
+        <td>
+          Notifications are generated locally on-device. No notification content is transmitted off-device.
+        </td>
+      </tr>
+      <!-- Exact alarms & boot -->
+      <tr>
+        <td><code>android.permission.SCHEDULE_EXACT_ALARM</code><br><code>android.permission.RECEIVE_BOOT_COMPLETED</code></td>
+        <td>
+          Used to ensure focus session completion alerts and daily study reminders trigger accurately on time, and
+          to automatically reschedule alarms after device reboots or app updates.
+        </td>
+        <td>
+          Alarm schedules are stored locally. No alarm data is transmitted off-device.
+        </td>
+      </tr>
+      <!-- Foreground service -->
+      <tr>
+        <td><code>android.permission.FOREGROUND_SERVICE</code><br><code>android.permission.FOREGROUND_SERVICE_SPECIAL_USE</code></td>
+        <td>
+          Used to keep the active study timer and distraction blocker running reliably in the background while a
+          focus session is in progress. This ensures the timer does not get killed while you are studying.
+        </td>
+        <td>
+          The foreground service operates entirely on-device and only during an active, user-initiated focus
+          session.
+        </td>
+      </tr>
+      <!-- Battery optimization -->
+      <tr>
+        <td><code>android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td>
+        <td>
+          An <strong>optional, user-controlled</strong> setting recommended on certain Android devices to prevent
+          aggressive background task killers from stopping active focus sessions. The App does not force this
+          setting; it is offered as a recommendation.
+        </td>
+        <td>
+          No data is collected through this permission. It only affects system battery management behavior for the
+          App.
+        </td>
+      </tr>
+      <!-- Photo picker -->
+      <tr>
+        <td><strong>Android Photo Picker</strong><br>(no broad storage permission required)</td>
+        <td>
+          Used only when you voluntarily select an optional profile picture. The Photo Picker grants one-time read
+          access to that single chosen image without requiring broad storage permissions.
+        </td>
+        <td>
+          The chosen image is copied to the App's private internal storage and used only locally. It is never
+          uploaded. The only way it leaves the device is if you explicitly use the “Share” button to export an
+          Achievement Card via Android's native share sheet.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>5.1 Accessibility Service — Detailed Disclosure</h3>
+  <p>
+    Because the Accessibility Service is among the most sensitive permissions on Android, we provide this
+    additional, explicit disclosure:
+  </p>
+  <ul>
+    <li><strong>Purpose:</strong> The Accessibility Service is used <strong>exclusively</strong> to detect
+      foreground package transitions during an active, user-initiated focus session. When you have started a
+      focus session and you open a distracting app that you previously chose to block, the service detects the
+      package change (<code>TYPE_WINDOW_STATE_CHANGED</code>) so the focus block overlay can be displayed.</li>
+    <li><strong>What it does NOT do:</strong> The service is configured with
+      <code>android:canRetrieveWindowContent="false"</code>. It does <strong>not</strong> read screen text, UI
+      hierarchies, messages, passwords, or keystrokes. It does <strong>not</strong> perform actions on behalf of
+      the user outside showing the focus lock screen. It does <strong>not</strong> monitor your activity outside
+      of active focus sessions.</li>
+    <li><strong>Data handling:</strong> Accessibility events are processed locally in memory to detect package
+      transitions. They are <strong>never transmitted or logged off-device</strong>. No accessibility event data
+      is stored persistently beyond the immediate session state.</li>
+    <li><strong>User control:</strong> The Accessibility Service is only active when you have enabled it in
+      Android Settings and when a focus session is in progress. You can disable it at any time via Android
+      Settings &gt; Accessibility.</li>
+  </ul>
+
+  <!-- ========== SECTION 6 ========== -->
+  <h2 id="section6">6. Third-Party Services, SDKs &amp; Future Advertising Disclosure</h2>
+
+  <p>
+    <strong>Version 1.0.0 of Drop Focus contains zero third-party advertising SDKs, zero analytics SDKs, zero
+    crash-reporting trackers, and zero social-login SDKs.</strong> The App does not integrate with Google AdMob,
+    Facebook Audience Network, Unity Ads, Firebase Analytics, Firebase Crashlytics, Mixpanel, Sentry, or any
+    similar third-party data-collection or monetization service.
+  </p>
+
+  <p>
+    We are transparent about future possibilities. If third-party advertising networks (such as Google AdMob) are
+    integrated in a future release, the following will occur <strong>prior to releasing that update</strong>:
+  </p>
+  <ul>
+    <li><strong>This Privacy Policy will be updated</strong> to disclose the advertising integration, the data
+      collected by the ad network, and the user's choices.</li>
+    <li><strong>The Google Play Data Safety declaration will be updated</strong> to reflect the new data
+      practices.</li>
+    <li><strong>Regional consent dialogs</strong> (such as the Google User Messaging Platform / UMP for GDPR and
+      similar frameworks) will be provided where required by law.</li>
+    <li><strong>Users will be informed</strong> via an in-app notice and an updated “Last Updated” date on this
+      page.</li>
+  </ul>
+
+  <div class="callout">
+    <span class="callout-icon">📌</span>
+    <strong>Current status:</strong> As of December 14, 2026, no third-party SDKs of any kind are present in Drop
+    Focus. The App is fully self-contained.
+  </div>
+
+  <!-- ========== SECTION 7 ========== -->
+  <h2 id="section7">7. Data Retention &amp; Step-by-Step Data Deletion Instructions</h2>
+
+  <p>
+    All data stored by Drop Focus remains <strong>only on your phone</strong> for as long as you keep the App
+    installed. We do not retain any copy of your data on any server because we do not have servers. You have full
+    and complete control over your local data at all times.
+  </p>
+
+  <p>
+    You can permanently erase all data stored by Drop Focus at any time using any of the following methods:
+  </p>
+
+  <h3>Method A: In-App Reset</h3>
+  <ol>
+    <li>Open the Drop Focus app.</li>
+    <li>Navigate to <strong>Settings</strong>.</li>
+    <li>Tap <strong>“Reset all data”</strong>.</li>
+    <li>Confirm the action. All local data — session records, gamification progress, blocked-app selections,
+      optional profile customization, and preferences — will be permanently deleted from your device.</li>
+  </ol>
+
+  <h3>Method B: Android System Settings</h3>
+  <ol>
+    <li>Open your device's <strong>Settings</strong> app.</li>
+    <li>Go to <strong>Apps</strong> (or “Applications”) &gt; <strong>Drop Focus: Study App Blocker</strong>.</li>
+    <li>Tap <strong>Storage &amp; cache</strong> (or “Storage”).</li>
+    <li>Tap <strong>Clear storage</strong> (or “Clear data”). This permanently removes all data stored by the App.</li>
+  </ol>
+
+  <h3>Method C: Uninstall the App</h3>
+  <ol>
+    <li>Long-press the Drop Focus app icon on your home screen or app drawer.</li>
+    <li>Tap <strong>Uninstall</strong> (or drag to “Uninstall”).</li>
+    <li>Confirm. Uninstalling the App permanently deletes all data associated with it.</li>
+  </ol>
+
+  <div class="callout-strong">
+    <span class="callout-icon">🗑️</span>
+    <strong>No residual copies:</strong> Because Drop Focus has no backend servers and performs no cloud backups,
+    once you delete your local data using any of the methods above, no copy of that data exists anywhere else.
+  </div>
+
+  <!-- ========== SECTION 8 ========== -->
+  <h2 id="section8">8. Data Security &amp; Local Sandboxing</h2>
+
+  <p>
+    Drop Focus protects your data using the security architecture built into Android:
+  </p>
+  <ul>
+    <li><strong>Application sandboxing:</strong> The App runs in its own isolated Linux user account (UID), and
+      its private internal storage directory (<code>/data/data/com.dropfocus.studyappblocker/</code>) is
+      inaccessible to other apps on the device.</li>
+    <li><strong>Private internal storage:</strong> All local databases (Room), preference files (DataStore), and
+      internal files are stored inside the App's private sandbox. They are not stored on shared external storage
+      where other apps could read them.</li>
+    <li><strong>Device lock screen encryption:</strong> On modern Android devices, the entire user data partition
+      — including the App's private storage — is encrypted at rest using the user's lock screen credentials. This
+      provides hardware-backed protection against unauthorized access.</li>
+    <li><strong>Zero network attack surface:</strong> Because Drop Focus does not connect to any servers, there is
+      no network attack surface for data interception. No data is transmitted over the internet by the App.</li>
+    <li><strong>No root or privileged access:</strong> The App does not request root access and operates within
+      standard Android security boundaries.</li>
+  </ul>
+
+  <p>
+    While no system can be guaranteed 100% secure, the combination of Android's sandboxing, private internal
+    storage, and the absence of any network communication means that the risk of your Drop Focus data being
+    exposed is minimized to the same level as any other locally stored file protected by your device lock screen.
+  </p>
+
+  <!-- ========== SECTION 9 ========== -->
+  <h2 id="section9">9. Children's Privacy Policy</h2>
+
+  <p>
+    Drop Focus: Study App Blocker is a <strong>general productivity tool</strong> and is not directed at children
+    under the age of 13 (or the applicable age of digital consent in your jurisdiction). We do not knowingly
+    collect personal data from children or from any users. In fact, because Drop Focus does not collect personal
+    data from <em>anyone</em>, it cannot knowingly collect personal data from children.
+  </p>
+
+  <p>
+    If you are a parent or guardian and you believe that a child has used the App in a way that raises concerns,
+    please note that the App does not transmit any data off-device, so there is no personal data for us to
+    retrieve or delete. You can erase all local app data using the instructions in Section 7.
+  </p>
+
+  <p>
+    If you have any questions about children's privacy, contact us at
+    <a href="mailto:rajsawrate033@gmail.com">rajsawrate033@gmail.com</a>.
+  </p>
+
+  <!-- ========== SECTION 10 ========== -->
+  <h2 id="section10">10. International Users &amp; Data Transfers</h2>
+
+  <p>
+    Drop Focus is published by a developer based in <strong>India</strong> and is available on Google Play
+    worldwide. However, because <strong>all processing happens locally on your physical device</strong>, no
+    cross-border data transfers occur. Your data does not leave your phone, regardless of which country you are
+    in.
+  </p>
+
+  <p>
+    This means that:
+  </p>
+  <ul>
+    <li>There are no international data transfers to describe, because there are no transfers at all.</li>
+    <li>No jurisdiction-specific data transfer mechanisms (such as Standard Contractual Clauses or adequacy
+      decisions) are required, because no data is transferred.</li>
+    <li>Your local data is subject to the laws of the country where your device is located, and the protections
+      of your device's security architecture apply wherever you are.</li>
+  </ul>
+
+  <!-- ========== SECTION 11 ========== -->
+  <h2 id="section11">11. Changes to This Privacy Policy</h2>
+
+  <p>
+    We may update this Privacy Policy from time to time to reflect changes in the App's features, legal
+    requirements, or Google Play policies. When we make changes:
+  </p>
+  <ul>
+    <li><strong>The “Last Updated” date</strong> at the top of this page will be revised to reflect the date of
+      the most recent change.</li>
+    <li><strong>The updated Policy will be posted</strong> at this same URL and will also be made accessible
+      inside the App's <strong>About &amp; Legal</strong> section.</li>
+    <li><strong>Material changes</strong> — for example, if a future version introduces third-party advertising
+      or analytics — will be communicated with additional prominence, such as an in-app notice, before the change
+      takes effect.</li>
+  </ul>
+
+  <p>
+    Your continued use of the App after an updated Privacy Policy is posted constitutes your acceptance of the
+    updated terms. If you do not agree with an updated Policy, you should stop using the App and uninstall it.
+    We encourage you to review this page periodically.
+  </p>
+
+  <!-- ========== SECTION 12 ========== -->
+  <h2 id="section12">12. Contact Us &amp; Grievance / Developer Details</h2>
+
+  <p>
+    If you have any questions, concerns, or requests regarding this Privacy Policy, the App's data practices, or
+    your local data, please contact us using the details below:
+  </p>
+
+  <ul>
+    <li><strong>Developer / Publisher:</strong> Janardhan Yadavrao Sawrate</li>
+    <li><strong>App Name:</strong> Drop Focus: Study App Blocker</li>
+    <li><strong>Package Name:</strong> com.dropfocus.studyappblocker</li>
+    <li><strong>Email:</strong> <a href="mailto:rajsawrate033@gmail.com">rajsawrate033@gmail.com</a></li>
+    <li><strong>Country / Jurisdiction:</strong> India</li>
+    <li><strong>Effective / Last Updated Date:</strong> December 14, 2026</li>
+  </ul>
+
+  <p>
+    We aim to respond to all privacy-related inquiries within a reasonable timeframe. Because Drop Focus does not
+    collect personal data, most requests can be fully addressed by following the local data deletion instructions
+    in Section 7.
+  </p>
+
+  <div class="signature">
+    <p>
+      <strong>Janardhan Yadavrao Sawrate</strong><br>
+      Developer, Drop Focus: Study App Blocker<br>
+      India · <a href="mailto:rajsawrate033@gmail.com">rajsawrate033@gmail.com</a>
+    </p>
+  </div>
+
+  <hr>
+
+  <p style="font-size: 0.95rem; color: #7f8eb0; text-align: center; margin-top: 2rem;">
+    This Privacy Policy is effective as of December 14, 2026, and applies to Drop Focus: Study App Blocker
+    (com.dropfocus.studyappblocker). It is designed to comply with Google Play Developer Program Policies.
+  </p>
+
+</body>
+</html>
